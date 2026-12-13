@@ -53,14 +53,14 @@
       </h1>
       <div class="hero-foot">
         <div class="hero-intro">
-          <p class="lede">Automatic time tracking across my Windows laptop and iPhone. It shows where my time actually went, project by project, without a timer or a timesheet, and what kept breaking up the long work. Small collectors on each device write only to storage I own, and the reports are exported for me alone.</p>
+          <p class="lede">Automatic time tracking across my Windows laptop and iPhone. It shows where my attention went across work and personal projects, how that compares with my plan, and what kept breaking up the long work, without a timer or a timesheet. Small collectors on each device write only to storage I own, and the reports are exported for me alone.</p>
           <p class="actions">
             <a class="button" href="#try">Try the examples</a>
             <a class="button button-line" href="https://github.com/sriharish252/attention-ledger-overview" target="_blank" rel="noopener">Design notes on GitHub</a>
           </p>
         </div>
         <dl class="hero-facts">
-          <div><dt>Status</dt><dd>In daily use, 2026</dd></div>
+          <div><dt>Status</dt><dd>In daily use since November 2026</dd></div>
           <div><dt>Runs on</dt><dd>Windows laptop, Chromium browsers, iPhone</dd></div>
           <div><dt>Data lives</dt><dd>On my laptop and in my own iCloud Drive, nowhere else</dd></div>
           <div><dt>Source</dt><dd>Private. The design is public; the code and the data stay mine.</dd></div>
@@ -76,22 +76,22 @@
           <button type="button" class="alf-play" aria-label="Play the film" hidden></button>
           <span class="alf-progress" aria-hidden="true"><i></i></span>
         </div>
-        <figcaption id="al-film-cap">A sample morning on my laptop and phone, sorted into projects as it happens; the week by project, against what I'd have guessed; what kept breaking up the biggest project; and where the data stays. All sample data.</figcaption>
+        <figcaption id="al-film-cap">A sample morning on my laptop and phone, sorted into projects as it happens; the week by project, against my plan; what kept breaking up the biggest project; and where the data stays. All sample data.</figcaption>
       </figure>
     </section>
 
     <section class="section wrap split" id="why" aria-labelledby="why-title">
       <h2 id="why-title" class="section-title">Why</h2>
       <div class="al-why">
-        <p class="al-big">I never really knew where my week went. Timers and timesheets only work if you remember them, and my sense of which project took the most time was often off. Attention Ledger answers three questions on its own, and keeps the answers to itself.</p>
+        <p class="al-big">Working with AI tools, I often have several tasks going at once: an agent on one, a review in another window, a fix in a third. That makes it harder to see how my hours were really split, and whether they matched my plan. Timers and timesheets only work if you remember them, so Attention Ledger answers three questions on its own, and keeps the answers to itself.</p>
         <div class="areas">
           <article class="area">
-            <h3>Where did the time go?</h3>
+            <h3>Where did my attention go?</h3>
             <p>Time on each project across both screens, sorted automatically by VS Code workspace, site or app. Nothing to start, stop or fill in.</p>
           </article>
           <article class="area">
-            <h3>Is it what I thought?</h3>
-            <p>Next to my own guess, the real number shows where my sense of the week is off, and which projects quietly take more or less than I'd say.</p>
+            <h3>Is it in line with my plan?</h3>
+            <p>Next to my daily and weekly plan, the real numbers show which projects took more or less time than I planned.</p>
           </article>
           <article class="area">
             <h3>What keeps breaking it up?</h3>
@@ -116,7 +116,7 @@
               <h3 class="al-stage-title"><span>1</span> Collect</h3>
               <div class="al-node"><strong>Laptop agent</strong><span>A small Windows tray app: which app is in front, idle time, screen lock, and whether music is playing</span></div>
               <div class="al-node"><strong>Browser extension</strong><span>Chrome, Edge and other Chromium browsers: the active tab's domain, and tabs playing sound</span></div>
-              <div class="al-node"><strong>iPhone automations</strong><span>A Shortcuts automation per app writes a line when it opens and closes, plus Focus mode and charger changes</span></div>
+              <div class="al-node"><strong>iPhone automations</strong><span>Two Shortcuts automations, one for any app opening and one for any app closing, write a line each time, plus Focus mode and charger changes</span></div>
             </section>
             <section class="al-stage" aria-label="Store">
               <h3 class="al-stage-title"><span>2</span> Store</h3>
@@ -277,8 +277,8 @@
       <article class="al-demo" id="guess" aria-labelledby="guess-title">
         <header class="al-demo-head">
           <p class="al-demo-num">02</p>
-          <h3 id="guess-title" class="al-demo-title">Is it what I thought?</h3>
-          <p class="al-demo-lede">Before looking, guess how long each project took this week. The dashed outline is your guess; the bar is what actually happened. The tracker only knows the real number, so the guesses here are yours to set.</p>
+          <h3 id="guess-title" class="al-demo-title">Is it in line with my plan?</h3>
+          <p class="al-demo-lede">Set a plan for each project this week. The dashed outline is the plan; the bar is what actually happened. Move the sliders to change the plan and see where the week drifted from it.</p>
         </header>
         <div class="al-guess" id="al-guess"></div>
         <p class="al-verdict-line" id="al-guess-sum" aria-live="polite"></p>
@@ -354,7 +354,7 @@
         <header class="al-demo-head">
           <p class="al-demo-num">05</p>
           <h3 id="rules-title" class="al-demo-title">What counts as an interruption?</h3>
-          <p class="al-demo-lede">I'm working on the inventory app in VS Code. Something pulls me away. Whether the report counts it against that project, and how, depends on what, where and for how long.</p>
+          <p class="al-demo-lede">I'm working on the work project in VS Code. Something pulls me away. Whether the report counts it against that project, and how, depends on what, where and for how long.</p>
         </header>
         <div class="al-play" id="al-rules">
           <div class="al-play-in">
@@ -464,7 +464,7 @@
           <p class="when">iPhone</p>
           <div>
             <h3>iOS won't share app usage</h3>
-            <p>Screen Time data can only be shown inside Apple's own sandboxed view and can't be exported. Personal Shortcuts automations ("when Instagram opens, run this") are the one route into a file I own, so every app gets its own automation running two small Scriptable scripts.</p>
+            <p>Screen Time data can only be shown inside Apple's own sandboxed view and can't be exported. Personal Shortcuts automations ("when Instagram opens, run this") are the one route into a file I own, so two automations, one for any app opening and one for any app closing, hand the app's name to a small Scriptable script.</p>
           </div>
         </li>
         <li>
@@ -472,6 +472,13 @@
           <div>
             <h3>There is no "phone locked" signal</h3>
             <p>An app that never logs a close ends at the first of: the next app, activity on the laptop, a Sleep Focus or charger change, or a cap of 45 minutes for video, calls and maps and 20 for everything else.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">iPhone</p>
+          <div>
+            <h3>Keeping up with iOS updates</h3>
+            <p>After an iOS update, the Shortcuts action that runs my script started out with no input, so every phone automation failed at once. Two small check scripts now tell the causes apart: one only reports back, to show whether the script can run in the background at all, and one runs each step the logger needs and names the one that fails. The logger's own error now says how to fix the shortcut, and if the script app ever can't run in the background, a version built from Shortcuts actions alone writes to a folder the laptop also reads.</p>
           </div>
         </li>
         <li>

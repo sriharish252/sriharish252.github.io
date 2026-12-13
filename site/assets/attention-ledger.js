@@ -494,12 +494,12 @@ window.ALedger = (function () {
   var MONDAY = {
     date: "2026-11-09", start: 9 * 60, span: 240,
     segs: [
-      [0, 25, "laptop", "VS Code · inventory-app"], [25, 4, "laptop", "github.com"], [31, 9, "phone", "Instagram"],
-      [41, 2, "laptop", "Private"], [58, 37, "laptop", "VS Code · inventory-app"], [78, 2, "phone", "Messages"],
+      [0, 25, "laptop", "VS Code · work-project"], [25, 4, "laptop", "github.com"], [31, 9, "phone", "Instagram"],
+      [41, 2, "laptop", "Private"], [58, 37, "laptop", "VS Code · work-project"], [78, 2, "phone", "Messages"],
       [95, 8, "laptop", "youtube.com"], [103, 15, "laptop", "docs.google.com"], [118, 22, "laptop", "Teams"],
       [120, 1, "phone", "Clock"], [140, 12, "laptop", "web.whatsapp.com"], [141, 7, "phone", "WhatsApp"],
-      [152, 38, "laptop", "VS Code · portfolio-site"], [170, 8, "phone", "Instagram"], [190, 6, "laptop", "amazon.com"],
-      [196, 39, "laptop", "VS Code · portfolio-site"]
+      [152, 38, "laptop", "VS Code · side-project"], [170, 8, "phone", "Instagram"], [190, 6, "laptop", "amazon.com"],
+      [196, 39, "laptop", "VS Code · side-project"]
     ],
     pause: { s: 43, e: 58, scope: "all" },
     idle: [{ s: 29, e: 41 }],
@@ -510,8 +510,8 @@ window.ALedger = (function () {
     focus: ["work", "career"],
     carry: 10,
     projects: [
-      { name: "Inventory app", match: ["VS Code · inventory-app", "inventory.example.com"] },
-      { name: "Portfolio site", match: ["VS Code · portfolio-site", "sriharish252.github.io"] },
+      { name: "Work project", match: ["VS Code · work-project", "app.example.com"] },
+      { name: "Side project", match: ["VS Code · side-project", "side-project.example.com"] },
       { name: "Meetings and email", match: ["Teams", "Outlook", "Slack", "mail.google.com", "calendar.google.com", "Zoom"] }
     ],
     map: {

@@ -28,15 +28,15 @@
 
   var PROFILES = [
     { name: "Monday", date: "2026-11-09", seed: 7, drift: 0.12, comm: 0.08, other: 0.06, len: [12, 45],
-      focus: [["VS Code · inventory-app", 6], ["github.com", 2], ["docs.google.com", 2], ["Slack", 2], ["Terminal", 1]] },
+      focus: [["VS Code · work-project", 6], ["github.com", 2], ["docs.google.com", 2], ["Slack", 2], ["Terminal", 1]] },
     { name: "Tuesday", date: "2026-11-10", seed: 21, drift: 0.07, comm: 0.1, other: 0.05, len: [20, 55],
-      focus: [["Teams", 5], ["Outlook", 3], ["docs.google.com", 2], ["VS Code · inventory-app", 3], ["Slack", 2]] },
+      focus: [["Teams", 5], ["Outlook", 3], ["docs.google.com", 2], ["VS Code · work-project", 3], ["Slack", 2]] },
     { name: "Wednesday", date: "2026-11-11", seed: 3, drift: 0.24, comm: 0.1, other: 0.08, len: [8, 30], phoneDrift: 0.55,
-      focus: [["VS Code · portfolio-site", 4], ["stackoverflow.com", 2], ["github.com", 2], ["Postman", 1], ["Slack", 1]] },
+      focus: [["VS Code · side-project", 4], ["stackoverflow.com", 2], ["github.com", 2], ["Postman", 1], ["Slack", 1]] },
     { name: "Thursday", date: "2026-11-12", seed: 42, drift: 0.05, comm: 0.05, other: 0.04, len: [25, 70],
-      focus: [["VS Code · inventory-app", 7], ["Terminal", 2], ["github.com", 2]], pause: { s: 400, e: 430, scope: "all" } },
+      focus: [["VS Code · work-project", 7], ["Terminal", 2], ["github.com", 2]], pause: { s: 400, e: 430, scope: "all" } },
     { name: "Friday", date: "2026-11-13", seed: 15, drift: 0.15, comm: 0.08, other: 0.08, len: [12, 40],
-      focus: [["VS Code · portfolio-site", 4], ["github.com", 2], ["mail.google.com", 2], ["Teams", 2], ["VS Code · inventory-app", 2]] }
+      focus: [["VS Code · side-project", 4], ["github.com", 2], ["mail.google.com", 2], ["Teams", 2], ["VS Code · work-project", 2]] }
   ];
   var SPAN = 510, LUNCH = { s: 210, e: 255 };   // 9:00 to 17:30, lunch 12:30 to 13:15
 
@@ -199,11 +199,11 @@
     drawGuess(st);
   }
 
-  // ====================== 02  Is it what I thought? ======================
-  // The guesses are the visitor's own. They start where a typical guess lands:
-  // deep work overestimated, meetings and email underestimated.
+  // ====================== 02  Is it in line with my plan? ======================
+  // The plan is the visitor's own. It starts where a typical week's plan lands:
+  // more project time planned than happens, and less time for meetings and email.
   var guessEl = document.getElementById("al-guess"), guessSum = document.getElementById("al-guess-sum");
-  var GUESS_BIAS = [1.45, 1.1, 0.55];
+  var GUESS_BIAS = [1.3, 0.7, 1.4];
   var guesses = null;
   function half(h) { return Math.max(0, Math.round(h * 2) / 2); }
   function hours(h) { return (h % 1 ? h.toFixed(1) : String(h)) + "h"; }
@@ -214,15 +214,15 @@
       names.forEach(function (n, i) { guesses[n] = half(st.total[n] / 60 * (GUESS_BIAS[i] || 1)); });
     }
     guessEl.textContent = "";
-    // A fixed scale per week: twice the biggest real total, so any guess fits.
+    // A fixed scale per week: twice the biggest real total, so any plan fits.
     var top = Math.ceil(Math.max.apply(null, names.map(function (n) { return st.total[n] / 60; }).concat([1])) * 2);
     var rows = [];
     function summary() {
       var worst = null;
       rows.forEach(function (r) { if (!worst || Math.abs(r.diff) > Math.abs(worst.diff)) worst = r; });
       guessSum.textContent = worst && Math.abs(worst.diff) >= 15
-        ? "Biggest gap: " + worst.n + ", off by " + AL.hm(Math.abs(worst.diff)) + "."
-        : "Your guesses are close this week.";
+        ? "Biggest gap from the plan: " + worst.n + ", off by " + AL.hm(Math.abs(worst.diff)) + "."
+        : "This week stayed close to the plan.";
     }
     names.forEach(function (n, i) {
       if (guesses[n] == null) guesses[n] = half(st.total[n] / 60);
@@ -247,12 +247,12 @@
       function update() {
         var g = guesses[n];
         slider.value = String(g);
-        slider.setAttribute("aria-valuetext", "My guess: " + hours(g));
-        out.textContent = "Guess " + hours(g);
+        slider.setAttribute("aria-valuetext", "My plan: " + hours(g));
+        out.textContent = "Plan " + hours(g);
         mark.style.width = Math.min(100, g / top * 100) + "%";
         rec.diff = actual - g * 60;
-        diffEl.textContent = "Actually " + AL.hm(actual) + ", " + (Math.abs(rec.diff) < 15 ? "about what I'd have guessed"
-          : AL.hm(Math.abs(rec.diff)) + (rec.diff < 0 ? " less" : " more") + " than I'd have guessed");
+        diffEl.textContent = "Actually " + AL.hm(actual) + ", " + (Math.abs(rec.diff) < 15 ? "about as planned"
+          : AL.hm(Math.abs(rec.diff)) + (rec.diff < 0 ? " under" : " over") + " plan");
       }
       slider.addEventListener("input", function () { guesses[n] = +slider.value; update(); summary(); });
       [lab, slider, out, track, diffEl].forEach(function (x) { row.appendChild(x); });
@@ -440,22 +440,22 @@
     var verdict, why, cls;
     if (dev === "laptop" && s < 3) {
       verdict = "Passing through"; cls = "pass";
-      why = "Anything in front for under 3 seconds is folded into what came before, so this is just more time on the inventory app.";
+      why = "Anything in front for under 3 seconds is folded into what came before, so this is just more time on the work project.";
     } else if (cat === "distraction" && s < 10) {
       verdict = "Too short to count"; cls = "pass";
       why = "A distraction has to last 10 seconds or more. A glance doesn't count.";
     } else if (cat === "distraction") {
       verdict = "Distraction"; cls = "drift";
-      why = (dev === "phone" ? "Picking up the phone for " : "Leaving the inventory app for ") + what + ", which is in my distraction category, for 10 seconds or more. It counts against the inventory app as an interruption and a distraction, with what I came back to.";
+      why = (dev === "phone" ? "Picking up the phone for " : "Leaving the work project for ") + what + ", which is in my distraction category, for 10 seconds or more. It counts against the work project as an interruption and a distraction, with what I came back to.";
     } else if (dev === "phone") {
       verdict = "Phone check"; cls = "check";
-      why = "Picking up the phone during project work for anything else counts as a phone check: an interruption to the inventory app, but not a distraction.";
+      why = "Picking up the phone during project work for anything else counts as a phone check: an interruption to the work project, but not a distraction.";
     } else if (s < 60) {
       verdict = "Not counted"; cls = "pass";
       why = "A quick detour on the laptop under a minute, like a search, isn't counted. And coming back within 2 minutes still counts as being on the task.";
     } else {
       verdict = "Detour"; cls = "check";
-      why = "A minute or more on the laptop on something that isn't project work. It counts against the inventory app as an interruption, but not as a distraction.";
+      why = "A minute or more on the laptop on something that isn't project work. It counts against the work project as an interruption, but not as a distraction.";
     }
     rVerdict.textContent = verdict;
     rVerdict.className = "al-verdict al-verdict-" + cls;

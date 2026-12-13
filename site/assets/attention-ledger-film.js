@@ -8,9 +8,9 @@ window.ALFilm = (function () {
 
   // ---- The sample week (see the project page's "Where the week went") ----
   var WEEK = [
-    { name: "Inventory app", min: 742, guess: 18, role: "p1" },
+    { name: "Work project", min: 742, guess: 18, role: "p1" },
     { name: "Meetings and email", min: 645, guess: 6, role: "p3" },
-    { name: "Portfolio site", min: 443, guess: 8, role: "p2" },
+    { name: "Side project", min: 443, guess: 8, role: "p2" },
     { name: "Unassigned", min: 58, guess: null, role: "unassigned" }
   ];
   var TRACKED = 1888, INV = { interruptions: 22, distractions: 12, stretch: 55, top: "Instagram" };
@@ -71,7 +71,7 @@ window.ALFilm = (function () {
 
     // Scene 1: the question
     R.hook = box(stage, "alf-hook", 60, 250, 960, 600);
-    R.hookLines = ["Where did", "my week", "actually go?"].map(function (t) {
+    R.hookLines = ["Where did", "my attention", "go this week?"].map(function (t) {
       var line = el("span", "alf-hook-line");
       var inner = el("span", null, t);
       line.appendChild(inner);
@@ -113,7 +113,7 @@ window.ALFilm = (function () {
       box(R.lanes, "alf-axis" + (a[1] === 1 ? " alf-axis-end" : a[1] === 0 ? "" : " alf-axis-mid"), 210 + 810 * a[1], 938, null, null, a[0]);
     });
     R.laneLegend = box(R.lanes, "alf-legend", 60, 990, 960, null, "");
-    [["p1", "Inventory app"], ["p3", "Meetings and email"], ["p2", "Portfolio site"], ["drift", "Distraction"], ["other", "Not project time"]].forEach(function (k) {
+    [["p1", "Work project"], ["p3", "Meetings and email"], ["p2", "Side project"], ["drift", "Distraction"], ["other", "Not project time"]].forEach(function (k) {
       var s = el("span");
       s.appendChild(el("i", "al-c-" + k[0]));
       s.appendChild(document.createTextNode(k[1]));
@@ -136,7 +136,7 @@ window.ALFilm = (function () {
       R.monday = a.day;
     }
 
-    // Scenes 3 to 5: the week by project, the guesses, the cuts
+    // Scenes 3 to 5: the week by project, the plan, the cuts
     R.week = box(stage, "alf-layer", 0, 0, W, W);
     R.rows = WEEK.map(function (p, i) {
       var y = 280 + i * 165;
@@ -208,9 +208,9 @@ window.ALFilm = (function () {
   var CAPTIONS = [
     [4.3, 9.0, "No timers. No timesheets.", "It runs on my laptop, browsers and iPhone, and works out the rest."],
     [9.0, 13.8, "Sorted as it happens", "By VS Code workspace, site or app. GitHub follows along."],
-    [14.2, 21.0, "Where the week went", hm(TRACKED) + " of work, sorted without tracking anything by hand."],
-    [21.0, 27.0, "Is it what I thought?", "Dashed is what I'd have guessed. Solid is what actually happened."],
-    [27.0, 34.0, "What keeps breaking it up?", "The inventory app, interrupted " + INV.interruptions + " times this week."],
+    [14.2, 21.0, "Where the week went", hm(TRACKED) + " of project time, sorted without tracking anything by hand."],
+    [21.0, 27.0, "Is it in line with my plan?", "Dashed is the plan. Solid is what actually happened."],
+    [27.0, 34.0, "What keeps breaking it up?", "The work project, interrupted " + INV.interruptions + " times this week."],
     [34.5, 38.6, "Nothing leaves my devices", "The data and the reports are only ever for me."]
   ];
   function screenFor(m, day) {
@@ -220,8 +220,8 @@ window.ALFilm = (function () {
     if (!seg) return { kind: "idle" };
     return { kind: "seg", seg: seg };
   }
-  var URLS = { "github.com": "/sri/inventory-app/pull/12", "docs.google.com": "/document/d/1Xq-specs/edit", "youtube.com": "/watch?v=x2Lk9", "amazon.com": "/gp/cart", "web.whatsapp.com": "/" };
-  var ROLE_NAME = { p1: "Inventory app", p2: "Portfolio site", p3: "Meetings and email", unassigned: "Unassigned work", drift: "Distraction", other: "Not project time", private: "Private" };
+  var URLS = { "github.com": "/me/work-project/pull/12", "docs.google.com": "/document/d/1Xq-specs/edit", "youtube.com": "/watch?v=x2Lk9", "amazon.com": "/gp/cart", "web.whatsapp.com": "/" };
+  var ROLE_NAME = { p1: "Work project", p2: "Side project", p3: "Meetings and email", unassigned: "Unassigned work", drift: "Distraction", other: "Not project time", private: "Private" };
 
   function renderAt(R, t, opts) {
     opts = opts || {};
@@ -314,7 +314,7 @@ window.ALFilm = (function () {
     // Scenes 3 to 5
     var wIn = inOut(t, 14.2, 34.5, 0.5);
     vis(R.week, wIn);
-    var focus = prog(t, 27.0, 27.6);             // scene 5 isolates the inventory app
+    var focus = prog(t, 27.0, 27.6);             // scene 5 isolates the work project
     R.rows.forEach(function (row, i) {
       var grow = easeOut(prog(t, 14.6 + i * 0.18, 16.4 + i * 0.18));
       var w = row.p.min / SCALE_MIN * BAR_W * grow;
@@ -328,14 +328,14 @@ window.ALFilm = (function () {
         var gOut = 1 - focus;
         row.guess.style.opacity = gp > 0 ? gOut : 0;
         var diff = row.p.min - row.p.guess * 60;
-        var said = Math.abs(diff) < 60 ? "I'd have said " + row.p.guess + "h: about right"
-          : "I'd have said " + row.p.guess + "h: " + hm(Math.abs(diff)) + (diff < 0 ? " less" : " more") + " than I thought";
+        var said = Math.abs(diff) < 60 ? "Planned " + row.p.guess + "h: on plan"
+          : "Planned " + row.p.guess + "h: " + hm(Math.abs(diff)) + (diff < 0 ? " under" : " over") + " plan";
         row.guessLabel.textContent = said;
         row.guessLabel.className = "alf-guess-label" + (Math.abs(diff) >= 60 ? " is-off" : "");
         vis(row.guessLabel, Math.min(prog(t, 22.6 + i * 0.3, 23.0 + i * 0.3), gOut));
       }
     });
-    // The inventory app's bar gets cut by every interruption.
+    // The work project's bar gets cut by every interruption.
     var cutsShown = Math.floor(prog(t, 27.7, 30.0) * R.cuts.length + 0.0001);
     R.cuts.forEach(function (c, i) { c.style.opacity = i < cutsShown ? 1 : 0; });
     R.stats.forEach(function (st, i) {
