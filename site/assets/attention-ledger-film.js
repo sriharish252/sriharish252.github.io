@@ -39,7 +39,7 @@ window.ALFilm = (function () {
   }
   // Playback seconds against design seconds. Each stretch plays at its own pace.
   var PACE = [[0, 0], [4, 4], [6, 5.3], [9.6, 7.1], [13.9, 8.05], [15.5, 8.7], [18.9, 10.4], [21.9, 11.9],
-    [25.9, 14.4], [33.8, 21.0], [42.2, 27.0], [52.6, 34.4], [57.6, 38.6], [61, 42]];
+    [25.9, 14.4], [31.6, 21.0], [40.0, 27.0], [50.4, 34.4], [55.4, 38.6], [57.7, 40.9], [62.1, 41.5], [62.6, 42]];
   var LENGTH = PACE[PACE.length - 1][0];
   function designTime(T) {
     for (var i = 1; i < PACE.length; i++) {
@@ -114,10 +114,11 @@ window.ALFilm = (function () {
     R.chip.appendChild(R.chipKey);
     R.chip.appendChild(R.chipText);
     R.phone = box(R.devices, "alf-phone", 790, 280, 190, 380);
-    R.phoneApp = box(R.phone, "alf-phone-app", 0, 110, 190, null, "");
-    R.phoneTile = box(R.phone, "alf-phone-tile", 55, 160, 80, 80);
-    R.phoneTime = box(R.phone, "alf-phone-time", 0, 40, 190, null, "");
-    R.phoneChip = box(R.phone, "alf-phone-chip", 0, 270, 190, null, "");
+    // The phone's 10px bezel leaves 170px inside it, so its contents centre on that.
+    R.phoneApp = box(R.phone, "alf-phone-app", 0, 110, 170, null, "");
+    R.phoneTile = box(R.phone, "alf-phone-tile", 45, 160, 80, 80);
+    R.phoneTime = box(R.phone, "alf-phone-time", 0, 40, 170, null, "");
+    R.phoneChip = box(R.phone, "alf-phone-chip", 0, 270, 170, null, "");
 
     R.lanes = box(stage, "alf-layer", 0, 0, W, W);
     R.laneLaptop = box(R.lanes, "alf-lane", 210, 790, 810, 58);
@@ -443,7 +444,7 @@ window.ALFilm = (function () {
   var LEN = window.ALFilm.LENGTH;
   function clock(s) { s = Math.floor(s); return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
   var film = window.ALFilm.mount(holder, {
-    start: still ? 29 : 0,
+    start: still ? 28 : 0,
     onTime: function (t) {
       bar.style.width = (t / LEN * 100) + "%";
       track.setAttribute("aria-valuenow", String(Math.round(t)));
