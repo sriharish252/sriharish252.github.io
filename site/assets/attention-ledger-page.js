@@ -14,7 +14,7 @@
   }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
 
-  // ====================== 01  Where the week went ======================
+  // ====================== 01  The week by project ======================
   // A seeded generator, so the week is the same on every visit.
   function rng(seed) {
     return function () { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };

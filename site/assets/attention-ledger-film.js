@@ -6,7 +6,7 @@ window.ALFilm = (function () {
   var W = 1080, LENGTH = 42;
   var AL = window.ALedger;
 
-  // ---- The sample week (see the project page's "Where the week went") ----
+  // ---- The sample week (see the project page's "The week by project") ----
   var WEEK = [
     { name: "Work project", min: 742, guess: 18, role: "p1" },
     { name: "Meetings and email", min: 645, guess: 6, role: "p3" },
@@ -69,9 +69,9 @@ window.ALFilm = (function () {
     R.cap.appendChild(R.capTitle);
     R.cap.appendChild(R.capSub);
 
-    // Scene 1: the question
+    // Scene 1: the opening
     R.hook = box(stage, "alf-hook", 60, 250, 960, 600);
-    R.hookLines = ["Where did", "my attention", "go this week?"].map(function (t) {
+    R.hookLines = ["Every hour,", "sorted by", "project."].map(function (t) {
       var line = el("span", "alf-hook-line");
       var inner = el("span", null, t);
       line.appendChild(inner);
@@ -208,7 +208,7 @@ window.ALFilm = (function () {
   var CAPTIONS = [
     [4.3, 9.0, "No timers. No timesheets.", "It runs on my laptop, browsers and iPhone, and works out the rest."],
     [9.0, 13.8, "Sorted as it happens", "By VS Code workspace, site or app. GitHub follows along."],
-    [14.2, 21.0, "Where the week went", hm(TRACKED) + " of project time, sorted without tracking anything by hand."],
+    [14.2, 21.0, "The week by project", hm(TRACKED) + " of project time, sorted without tracking anything by hand."],
     [21.0, 27.0, "Is it in line with my plan?", "Dashed is the plan. Solid is what actually happened."],
     [27.0, 34.0, "What keeps breaking it up?", "The work project, interrupted " + INV.interruptions + " times this week."],
     [34.5, 38.6, "Nothing leaves my devices", "The data and the reports are only ever for me."]
