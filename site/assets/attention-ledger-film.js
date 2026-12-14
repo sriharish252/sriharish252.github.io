@@ -223,7 +223,7 @@ window.ALFilm = (function () {
   var CAPTIONS = [
     [4.3, 7.1, "No timers. No timesheets.", "It runs on my laptop, browsers and phone, and works out the rest."],
     [7.1, 7.48, "Idle time and blocked apps", "Idle time is set aside. Blocked apps show only as Private."],
-    [7.48, 8.04, "Pause any time", "One switch pauses my laptop and phone. Nothing is recorded until I resume."],
+    [7.48, 8.04, "Pause any time", "One switch pauses my laptop and phone. Nothing is recorded."],
     [8.04, 13.8, "Sorted as it happens", "By VS Code workspace, site or app. GitHub follows along."],
     [14.2, 21.0, "The week by project", hm(TRACKED) + " of project time, sorted without tracking anything by hand."],
     [21.0, 27.0, "Is it in line with my plan?", "Dashed is the plan. Solid is what actually happened."],
