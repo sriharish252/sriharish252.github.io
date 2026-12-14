@@ -1,9 +1,11 @@
-// A 42-second film of how Attention Ledger works, drawn live on a 1080 x 1080
+// A one-minute film of how Attention Ledger works, drawn live on a 1080 x 1080
 // stage. Every frame is a pure function of time (renderAt), so the same code
 // plays on the project page and is filmed frame by frame for the video.
+// The scenes are laid out on a 42-second design clock; PACE stretches that
+// clock so the busy moments, like the pause, play slowly enough to follow.
 // The numbers are the project page's sample week, so the film and the page agree.
 window.ALFilm = (function () {
-  var W = 1080, LENGTH = 42;
+  var W = 1080;
   var AL = window.ALedger;
 
   // ---- The sample week (see the project page's "The week by project") ----
@@ -24,7 +26,7 @@ window.ALFilm = (function () {
   function inOut(t, a, b, fade) { return Math.min(prog(t, a, a + fade), 1 - prog(t, b - fade, b)); }
   function hm(min) { return AL ? AL.hm(min) : Math.floor(min / 60) + "h " + ("0" + Math.round(min % 60)).slice(-2) + "m"; }
   // The morning plays faster where nothing new happens, slower at the moments worth reading.
-  var WARP = [[4.0, 0], [5.3, 20], [7.0, 27], [7.8, 60], [8.7, 95], [9.6, 103], [10.4, 118], [11.2, 152], [11.9, 168], [13.0, 178], [13.6, 230], [14.0, 240]];
+  var WARP = [[4.0, 0], [5.3, 20], [6.2, 25], [7.1, 29], [7.3, 41], [7.5, 43], [7.95, 58], [8.05, 60], [8.7, 95], [9.6, 103], [10.4, 118], [11.2, 152], [11.9, 168], [13.0, 178], [13.6, 230], [14.0, 240]];
   function simMinute(t) {
     if (t <= WARP[0][0]) return 0;
     for (var i = 1; i < WARP.length; i++) {
@@ -34,6 +36,19 @@ window.ALFilm = (function () {
       }
     }
     return 240;
+  }
+  // Playback seconds against design seconds. Each stretch plays at its own pace.
+  var PACE = [[0, 0], [4, 4], [6, 5.3], [9.6, 7.1], [13.9, 8.05], [15.5, 8.7], [18.9, 10.4], [21.9, 11.9],
+    [25.9, 14.4], [33.8, 21.0], [42.2, 27.0], [52.6, 34.4], [57.6, 38.6], [61, 42]];
+  var LENGTH = PACE[PACE.length - 1][0];
+  function designTime(T) {
+    for (var i = 1; i < PACE.length; i++) {
+      if (T <= PACE[i][0]) {
+        var a = PACE[i - 1], b = PACE[i];
+        return a[1] + (b[1] - a[1]) * (T - a[0]) / (b[0] - a[0]);
+      }
+    }
+    return PACE[PACE.length - 1][1];
   }
   function videoTime(m) {
     for (var i = 1; i < WARP.length; i++) {
@@ -206,8 +221,10 @@ window.ALFilm = (function () {
 
   // ---- What each moment shows ----
   var CAPTIONS = [
-    [4.3, 9.0, "No timers. No timesheets.", "It runs on my laptop, browsers and phone, and works out the rest."],
-    [9.0, 13.8, "Sorted as it happens", "By VS Code workspace, site or app. GitHub follows along."],
+    [4.3, 7.1, "No timers. No timesheets.", "It runs on my laptop, browsers and phone, and works out the rest."],
+    [7.1, 7.48, "Idle time and blocked apps", "Idle time is set aside. Blocked apps show only as Private."],
+    [7.48, 8.04, "Pause any time", "One switch pauses my laptop and phone. Nothing is recorded until I resume."],
+    [8.04, 13.8, "Sorted as it happens", "By VS Code workspace, site or app. GitHub follows along."],
     [14.2, 21.0, "The week by project", hm(TRACKED) + " of project time, sorted without tracking anything by hand."],
     [21.0, 27.0, "Is it in line with my plan?", "Dashed is the plan. Solid is what actually happened."],
     [27.0, 34.0, "What keeps breaking it up?", "The work project, interrupted " + INV.interruptions + " times this week."],
@@ -223,8 +240,9 @@ window.ALFilm = (function () {
   var URLS = { "github.com": "/me/work-project/pull/12", "docs.google.com": "/document/d/1Xq-specs/edit", "youtube.com": "/watch?v=x2Lk9", "amazon.com": "/gp/cart", "web.whatsapp.com": "/" };
   var ROLE_NAME = { p1: "Work project", p2: "Side project", p3: "Meetings and email", unassigned: "Unassigned work", drift: "Distraction", other: "Not project time", private: "Private" };
 
-  function renderAt(R, t, opts) {
+  function renderAt(R, T, opts) {
     opts = opts || {};
+    var t = designTime(T);
     var vis = function (n, o, dy) {
       n.style.opacity = o;
       n.style.transform = dy ? "translateY(" + dy + "px)" : "";
@@ -234,7 +252,7 @@ window.ALFilm = (function () {
     // Captions
     var cap = CAPTIONS.filter(function (c) { return t >= c[0] && t < c[1]; })[0];
     if (cap) {
-      var o = inOut(t, cap[0], cap[1], 0.45);
+      var o = inOut(t, cap[0], cap[1], Math.min(0.45, (cap[1] - cap[0]) / 4));
       R.capTitle.textContent = cap[2];
       R.capSub.textContent = cap[3];
       vis(R.capTitle, o, (1 - easeOut(prog(t, cap[0], cap[0] + 0.5))) * 24);
@@ -399,7 +417,12 @@ window.ALFilm = (function () {
     return {
       play: play, pause: pause,
       playing: function () { return playing; },
-      seek: function (x) { t = x; renderAt(R, t, { loop: !opts.fixed }); },
+      seek: function (x) {
+        t = Math.max(0, Math.min(LENGTH - 0.001, x));
+        renderAt(R, t, { loop: !opts.fixed });
+        if (opts.onTime) opts.onTime(t);
+      },
+      time: function () { return t; },
       length: LENGTH
     };
   }
@@ -415,10 +438,17 @@ window.ALFilm = (function () {
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var holder = fig.querySelector(".alf-holder");
   var btn = fig.querySelector(".alf-play");
-  var bar = fig.querySelector(".alf-progress i");
+  var track = fig.querySelector(".alf-progress");
+  var bar = track.querySelector("i");
+  var LEN = window.ALFilm.LENGTH;
+  function clock(s) { s = Math.floor(s); return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
   var film = window.ALFilm.mount(holder, {
-    start: still ? 17 : 0,
-    onTime: function (t) { bar.style.width = (t / window.ALFilm.LENGTH * 100) + "%"; }
+    start: still ? 29 : 0,
+    onTime: function (t) {
+      bar.style.width = (t / LEN * 100) + "%";
+      track.setAttribute("aria-valuenow", String(Math.round(t)));
+      track.setAttribute("aria-valuetext", clock(t) + " of " + clock(LEN));
+    }
   });
   var wanted = !still;
   function label() {
@@ -427,6 +457,42 @@ window.ALFilm = (function () {
     btn.classList.toggle("is-playing", on);
   }
   btn.hidden = false;
+  track.setAttribute("aria-valuemax", String(Math.round(LEN)));
+  film.seek(film.time());
+
+  // The slider: drag or click to move through the film, or use the arrow keys.
+  var dragging = false, resume = false;
+  function seekTo(e) {
+    var r = track.getBoundingClientRect();
+    film.seek(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * LEN);
+  }
+  track.addEventListener("pointerdown", function (e) {
+    dragging = true;
+    resume = film.playing();
+    film.pause();
+    track.classList.add("is-dragging");
+    if (track.setPointerCapture) track.setPointerCapture(e.pointerId);
+    seekTo(e);
+    e.preventDefault();
+  });
+  track.addEventListener("pointermove", function (e) { if (dragging) seekTo(e); });
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    track.classList.remove("is-dragging");
+    if (resume) film.play();
+    label();
+  }
+  track.addEventListener("pointerup", endDrag);
+  track.addEventListener("pointercancel", endDrag);
+  track.addEventListener("keydown", function (e) {
+    var step = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5, PageUp: 10, PageDown: -10 }[e.key];
+    if (e.key === "Home") film.seek(0);
+    else if (e.key === "End") film.seek(LEN);
+    else if (step) film.seek(film.time() + step);
+    else return;
+    e.preventDefault();
+  });
   btn.addEventListener("click", function () {
     if (film.playing()) { film.pause(); wanted = false; } else { film.play(); wanted = true; }
     label();

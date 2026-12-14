@@ -69,12 +69,12 @@
     </section>
 
     <section class="section wrap split" id="film" aria-labelledby="film-title">
-      <h2 id="film-title" class="section-title">Overview video in 40 seconds</h2>
+      <h2 id="film-title" class="section-title">Overview video in a minute</h2>
       <figure class="alf-figure" id="al-film" aria-labelledby="al-film-cap">
         <div class="alf-holder"></div>
         <div class="alf-controls">
           <button type="button" class="alf-play" aria-label="Play the film" hidden></button>
-          <span class="alf-progress" aria-hidden="true"><i></i></span>
+          <span class="alf-progress" role="slider" tabindex="0" aria-label="Position in the film" aria-valuemin="0" aria-valuemax="61" aria-valuenow="0"><i></i></span>
         </div>
         <figcaption id="al-film-cap">A sample morning on my laptop and phone, sorted into projects as it happens; the week by project, against my plan; what kept breaking up the biggest project; and where the data stays. All sample data.</figcaption>
       </figure>
@@ -186,7 +186,7 @@
             <tbody>
               <tr><td>Database on my laptop</td><td>Laptop and browser events</td><td>30 days</td><td>Me, on my Windows account</td></tr>
               <tr><td>The browser's own storage</td><td>A queue for the agent, and its own copy</td><td>7 days</td><td>Me, in that browser profile</td></tr>
-              <tr><td>My cloud drive folder</td><td>The phone's day files, the block list, the pause switch</td><td>Until I delete them</td><td>Me, on my Apple account</td></tr>
+              <tr><td>My cloud drive folder</td><td>The phone's day files, the block list, the pause switch</td><td>Until I delete them</td><td>Me, on my own cloud account</td></tr>
               <tr><td>A logs folder on my laptop</td><td>Day files, reports, the time and interruption spreadsheets, my projects and categories</td><td>Until I delete them</td><td>Me. Ignored by git, so never committed</td></tr>
             </tbody>
           </table>
