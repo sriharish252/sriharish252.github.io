@@ -120,7 +120,7 @@
           <summary>
             <span class="project-main">
               <span class="project-name">Attention Ledger</span>
-              <span class="project-line">Automatic time tracking across my laptop and iPhone: time per project, and whether it matched my plan, with nothing to start or stop. It all stays on my own devices and my own iCloud Drive.</span>
+              <span class="project-line">Automatic time tracking across my laptop and phone: time per project, and whether it matched my plan, with nothing to start or stop. It all stays on my own devices and my own cloud drive.</span>
               <span class="thumbs thumbs-wide al-thumb" aria-hidden="true" hidden></span>
             </span>
             <span class="meta">Personal, 2026</span>
@@ -129,9 +129,9 @@
           <div class="project-body">
             <dl class="facts">
               <div><dt>Problem</dt><dd>Working with AI tools means more tasks running at once and more switching between them, which makes it harder to see how my time was really split and whether it matched my plan. Timers and timesheets only work if you remember them. I also wanted to see what kept breaking up the long tasks, without handing a minute-by-minute record of my life to a store app or someone else's cloud.</dd></div>
-              <div><dt>Approach</dt><dd>Three small collectors, one per surface: a Windows agent, a Chromium extension and iPhone Shortcuts automations, all writing one strict JSON Lines format. The analysis merges both devices into one timeline, sorts every piece into a project by its VS Code workspace, site or app, and works out time per project, the longest unbroken stretch on each, and what pulled me off it.</dd></div>
+              <div><dt>Approach</dt><dd>Three small collectors, one per surface: a Windows agent, a Chromium extension and phone Shortcuts automations, all writing one strict JSON Lines format. The analysis merges both devices into one timeline, sorts every piece into a project by its VS Code workspace, site or app, and works out time per project, the longest unbroken stretch on each, and what pulled me off it.</dd></div>
               <div><dt>My role</dt><dd>Sole designer and developer, and the only user.</dd></div>
-              <div><dt>Outcome</dt><dd>In daily use on my laptop, browsers and iPhone, with about 250 automated tests run on Windows and Ubuntu. I get time per project without ever starting a timer, and I can see which work gets interrupted most and by what. The data is mine to export and analyse, and it is never shared.</dd></div>
+              <div><dt>Outcome</dt><dd>In daily use on my laptop, browsers and phone, with about 250 automated tests run on Windows and Ubuntu. I get time per project without ever starting a timer, and I can see which work gets interrupted most and by what. The data is mine to export and analyse, and it is never shared.</dd></div>
             </dl>
 
             <figure class="al-preview" aria-labelledby="al-preview-cap">
@@ -219,18 +219,18 @@
 
             <figure class="al-flow" aria-labelledby="al-flow-cap">
               <div class="al-zone">
-                <p class="al-zone-label"><span class="al-lock" aria-hidden="true"></span>Everything stays inside: my devices and my own iCloud Drive</p>
+                <p class="al-zone-label"><span class="al-lock" aria-hidden="true"></span>Everything stays inside: my devices and my own cloud drive</p>
                 <div class="al-stages">
                   <section class="al-stage" aria-label="Collect">
                     <h3 class="al-stage-title"><span>1</span> Collect</h3>
                     <div class="al-node"><strong>Laptop agent</strong><span>Which app is in front, idle time and screen lock on Windows</span></div>
                     <div class="al-node"><strong>Browser extension</strong><span>Only the active tab's domain, never the page or the address</span></div>
-                    <div class="al-node"><strong>iPhone automations</strong><span>When an app opens and closes, through Shortcuts</span></div>
+                    <div class="al-node"><strong>Phone automations</strong><span>When an app opens and closes, through Shortcuts</span></div>
                   </section>
                   <section class="al-stage" aria-label="Store">
                     <h3 class="al-stage-title"><span>2</span> Store</h3>
                     <div class="al-node"><strong>Database on the laptop</strong><span>The extension hands events to the agent over the laptop's own loopback address; raw events are deleted after 30 days</span></div>
-                    <div class="al-node"><strong>Private iCloud Drive folder</strong><span>The phone's daily log, synced to the laptop by iCloud. A pause for all devices travels the same way</span></div>
+                    <div class="al-node"><strong>Private cloud drive folder</strong><span>The phone's daily log, synced to the laptop by the cloud drive. A pause for all devices travels the same way</span></div>
                   </section>
                   <section class="al-stage" aria-label="Review">
                     <h3 class="al-stage-title"><span>3</span> Review</h3>
@@ -269,7 +269,7 @@
               </div>
             </div>
 
-            <p class="stack">Python, SQLite, Win32, JavaScript (Manifest V3), iOS Shortcuts, Scriptable, iCloud Drive, JSON Schema, pytest</p>
+            <p class="stack">Python, SQLite, Win32, JavaScript (Manifest V3), iOS Shortcuts, Scriptable, cloud drive sync, JSON Schema, pytest</p>
             <p class="actions al-actions">
               <a class="button" href="attention-ledger/">Open the full write-up</a>
               <a class="text-link" href="https://github.com/sriharish252/attention-ledger-overview" target="_blank" rel="noopener">Design notes on GitHub</a>

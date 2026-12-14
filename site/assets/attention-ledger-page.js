@@ -539,19 +539,19 @@
   }
   function plan(from, scope, mins) {
     var len = mins ? "for " + (mins === 60 ? "1 hour" : mins + " minutes") : "until resumed";
-    var names = { phone: "iPhone", laptop: "Laptop agent", browser: "Browser" };
+    var names = { phone: "Phone", laptop: "Laptop agent", browser: "Browser" };
     var s = [];
     s.push({ dev: from, text: names[from] + " pauses itself " + len + " and writes one pause line" });
     if (from === "browser" && scope === "device") return s.concat([{ note: "The laptop agent and the phone keep tracking. Other browsers keep tracking too." }]);
     if (scope === "device") return s.concat([{ note: "Every other device keeps tracking." }]);
     if (from === "browser") s.push({ dev: "laptop", text: "Laptop agent hears it from the extension, over the laptop's own loopback address" });
     if (from === "laptop") s.push({ dev: "browser", text: "Every browser hears it from the laptop agent and shows \"Paused: all devices\"" });
-    s.push({ dev: "cloud", text: (from === "phone" ? "iPhone" : "Laptop agent") + " flips the switch file in my iCloud Drive folder" });
+    s.push({ dev: "cloud", text: (from === "phone" ? "Phone" : "Laptop agent") + " flips the switch file in my cloud drive folder" });
     if (from === "phone") {
-      s.push({ dev: "laptop", text: "Once iCloud syncs it, usually within a minute, the laptop agent notices within 5 seconds" });
+      s.push({ dev: "laptop", text: "Once the cloud drive syncs it, usually within a minute, the laptop agent notices within 5 seconds" });
       s.push({ dev: "browser", text: "Every browser hears it from the laptop agent" });
     } else {
-      s.push({ dev: "phone", text: "Once iCloud syncs it, the iPhone's next automation sees the switch and logs nothing" });
+      s.push({ dev: "phone", text: "Once the cloud drive syncs it, the phone's next automation sees the switch and logs nothing" });
     }
     s.push({ note: "While paused, each device's log holds one pause line and one resume line, and nothing in between." + (mins ? " A timed pause ends on its own." : "") });
     return s;

@@ -82,7 +82,7 @@ window.ALFilm = (function () {
     // Scene 2: the devices and the morning filling in
     R.devices = box(stage, "alf-layer", 0, 0, W, W);
     R.zone = box(R.devices, "alf-zone", 60, 240, 960, 500);
-    R.zoneLabel = box(R.devices, "alf-zone-label", 90, 222, null, null, "My devices and my own iCloud Drive");
+    R.zoneLabel = box(R.devices, "alf-zone-label", 90, 222, null, null, "My devices and my own cloud drive");
     R.clock = box(R.devices, "alf-clock", 820, 222, 170, null, "9:00 am");
     R.screen = box(R.devices, "alf-screen", 110, 290, 590, 360);
     R.base = box(R.devices, "alf-base", 80, 656, 650, 22);
@@ -108,7 +108,7 @@ window.ALFilm = (function () {
     R.laneLaptop = box(R.lanes, "alf-lane", 210, 790, 810, 58);
     R.lanePhone = box(R.lanes, "alf-lane", 210, 866, 810, 58);
     box(R.lanes, "alf-lane-name", 60, 803, 140, null, "Laptop");
-    box(R.lanes, "alf-lane-name", 60, 879, 140, null, "iPhone");
+    box(R.lanes, "alf-lane-name", 60, 879, 140, null, "Phone");
     [["9:00", 0], ["11:00", 0.5], ["1:00", 1]].forEach(function (a) {
       box(R.lanes, "alf-axis" + (a[1] === 1 ? " alf-axis-end" : a[1] === 0 ? "" : " alf-axis-mid"), 210 + 810 * a[1], 938, null, null, a[0]);
     });
@@ -183,7 +183,7 @@ window.ALFilm = (function () {
     R.priv = box(stage, "alf-layer", 0, 0, W, W);
     R.privZone = box(R.priv, "alf-zone alf-zone-big", 90, 300, 900, 420);
     R.privLabel = box(R.priv, "alf-zone-label alf-zone-label-big", 120, 278, null, null, "Everything stays on my devices");
-    R.privCards = [["Laptop", "alf-ico-laptop"], ["My iCloud Drive", "alf-ico-folder"], ["iPhone", "alf-ico-phone"]].map(function (c, i) {
+    R.privCards = [["Laptop", "alf-ico-laptop"], ["My cloud drive", "alf-ico-folder"], ["Phone", "alf-ico-phone"]].map(function (c, i) {
       var card = box(R.priv, "alf-priv-card", 140 + i * 290, 400, 220, 230);
       card.appendChild(el("span", "alf-ico " + c[1]));
       card.appendChild(el("span", "alf-priv-name", c[0]));
@@ -206,7 +206,7 @@ window.ALFilm = (function () {
 
   // ---- What each moment shows ----
   var CAPTIONS = [
-    [4.3, 9.0, "No timers. No timesheets.", "It runs on my laptop, browsers and iPhone, and works out the rest."],
+    [4.3, 9.0, "No timers. No timesheets.", "It runs on my laptop, browsers and phone, and works out the rest."],
     [9.0, 13.8, "Sorted as it happens", "By VS Code workspace, site or app. GitHub follows along."],
     [14.2, 21.0, "The week by project", hm(TRACKED) + " of project time, sorted without tracking anything by hand."],
     [21.0, 27.0, "Is it in line with my plan?", "Dashed is the plan. Solid is what actually happened."],

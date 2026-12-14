@@ -248,7 +248,7 @@ window.ALedger = (function () {
       var tl = pick("timeline");
       if (tl) {
         tl.textContent = "";
-        [["laptop", "Laptop"], ["phone", "iPhone"]].forEach(function (dv) {
+        [["laptop", "Laptop"], ["phone", "Phone"]].forEach(function (dv) {
           var row = el("div", "al-lane-row");
           row.appendChild(el("span", "al-lane-name", dv[1]));
           var lane = el("div", "al-lane");
@@ -345,7 +345,7 @@ window.ALedger = (function () {
           if (groupBy === "label") g = g.slice(0, 10);
           var max = Math.max.apply(null, g.map(function (x) { return x.min; }));
           g.forEach(function (x) {
-            var name = groupBy === "category" ? CAT_NAMES[x.key] : groupBy === "device" ? (x.key === "laptop" ? "Laptop" : "iPhone") : x.key;
+            var name = groupBy === "category" ? CAT_NAMES[x.key] : groupBy === "device" ? (x.key === "laptop" ? "Laptop" : "Phone") : x.key;
             var li = el("li", "al-bar-row");
             li.appendChild(el("span", "al-bar-name", name));
             var track = el("span", "al-bar-track");
@@ -371,7 +371,7 @@ window.ALedger = (function () {
         }
         a.episodes.forEach(function (e) {
           var tr = el("tr");
-          [clock(e.r.s), e.kind, e.project || "–", e.left.label, e.r.label, e.r.dev === "phone" ? "iPhone" : "Laptop", hm(e.r.d), e.back].forEach(function (v, i) {
+          [clock(e.r.s), e.kind, e.project || "–", e.left.label, e.r.label, e.r.dev === "phone" ? "Phone" : "Laptop", hm(e.r.d), e.back].forEach(function (v, i) {
             var td = el("td", i === 6 ? "num" : null);
             if (i === 1) td.appendChild(el("span", "al-kind" + (e.kind === "Distraction" ? " al-kind-drift" : ""), v));
             else if (i === 2) {
@@ -448,7 +448,7 @@ window.ALedger = (function () {
       var say = function () {
         var scopeIn = scope.querySelector('input[name="al-scope"]:checked').value;
         var len = scope.querySelector('input[name="al-for"]:checked').value;
-        var who = scopeIn === "all" ? "the laptop, every browser and the iPhone" : "only this device";
+        var who = scopeIn === "all" ? "the laptop, every browser and the phone" : "only this device";
         pauseOut.textContent = "Pauses " + who + " " + (len === "until resumed" ? "until I resume" : "for " + len) +
           ". The log gets one pause line and one resume line, and nothing in between.";
       };

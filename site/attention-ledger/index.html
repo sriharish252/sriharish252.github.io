@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Attention Ledger | Sri Harish Jayaram</title>
-  <meta name="description" content="Automatic time tracking across my Windows laptop and iPhone: time per project, with no timers. Its data stays on my own devices and my own iCloud Drive.">
+  <meta name="description" content="Automatic time tracking across my Windows laptop and phone: time per project, with no timers. Its data stays on my own devices and my own cloud drive.">
   <link rel="canonical" href="https://sriharish252.github.io/attention-ledger/">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://sriharish252.github.io/attention-ledger/">
   <meta property="og:title" content="Attention Ledger | Sri Harish Jayaram">
-  <meta property="og:description" content="Automatic, private time tracking per project across my laptop and iPhone, kept on my own devices and my own iCloud Drive.">
+  <meta property="og:description" content="Automatic, private time tracking per project across my laptop and phone, kept on my own devices and my own cloud drive.">
   <meta property="og:image" content="https://sriharish252.github.io/assets/img/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#dceaf0" media="(prefers-color-scheme: light)">
@@ -53,7 +53,7 @@
       </h1>
       <div class="hero-foot">
         <div class="hero-intro">
-          <p class="lede">Automatic time tracking across my Windows laptop and iPhone. It shows how my time splits across work and personal projects, how that compares with my plan, and what kept breaking up the long work, without a timer or a timesheet. Small collectors on each device write only to storage I own, and the reports are exported for me alone.</p>
+          <p class="lede">Automatic time tracking across my Windows laptop and phone. It shows how my time splits across work and personal projects, how that compares with my plan, and what kept breaking up the long work, without a timer or a timesheet. Small collectors on each device write only to storage I own, and the reports are exported for me alone.</p>
           <p class="actions">
             <a class="button" href="#try">Try the examples</a>
             <a class="button button-line" href="https://github.com/sriharish252/attention-ledger-overview" target="_blank" rel="noopener">Design notes on GitHub</a>
@@ -61,8 +61,8 @@
         </div>
         <dl class="hero-facts">
           <div><dt>Status</dt><dd>In daily use since November 2026</dd></div>
-          <div><dt>Runs on</dt><dd>Windows laptop, Chromium browsers, iPhone</dd></div>
-          <div><dt>Data lives</dt><dd>On my laptop and in my own iCloud Drive, nowhere else</dd></div>
+          <div><dt>Runs on</dt><dd>Windows laptop, Chromium browsers, phone</dd></div>
+          <div><dt>Data lives</dt><dd>On my laptop and in my own cloud drive, nowhere else</dd></div>
           <div><dt>Source</dt><dd>Private. The design is public; the code and the data stay mine.</dd></div>
         </dl>
       </div>
@@ -99,7 +99,7 @@
           </article>
           <article class="area">
             <h3>Without giving it away</h3>
-            <p>No keystrokes, screenshots, message content, full addresses or raw window titles. Everything stays on my devices and in my own iCloud Drive.</p>
+            <p>No keystrokes, screenshots, message content, full addresses or raw window titles. Everything stays on my devices and in my own cloud drive.</p>
           </article>
         </div>
       </div>
@@ -110,18 +110,18 @@
 
       <figure class="al-flow al-flow-large" aria-labelledby="al-flow-cap">
         <div class="al-zone">
-          <p class="al-zone-label"><span class="al-lock" aria-hidden="true"></span>Everything stays inside: my devices and my own iCloud Drive</p>
+          <p class="al-zone-label"><span class="al-lock" aria-hidden="true"></span>Everything stays inside: my devices and my own cloud drive</p>
           <div class="al-stages">
             <section class="al-stage" aria-label="Collect">
               <h3 class="al-stage-title"><span>1</span> Collect</h3>
               <div class="al-node"><strong>Laptop agent</strong><span>A small Windows tray app: which app is in front, idle time, screen lock, and whether music is playing</span></div>
               <div class="al-node"><strong>Browser extension</strong><span>Chrome, Edge and other Chromium browsers: the active tab's domain, and tabs playing sound</span></div>
-              <div class="al-node"><strong>iPhone automations</strong><span>Two Shortcuts automations, one for any app opening and one for any app closing, write a line each time, plus Focus mode and charger changes</span></div>
+              <div class="al-node"><strong>Phone automations</strong><span>Two Shortcuts automations, one for any app opening and one for any app closing, write a line each time, plus Focus mode and charger changes</span></div>
             </section>
             <section class="al-stage" aria-label="Store">
               <h3 class="al-stage-title"><span>2</span> Store</h3>
               <div class="al-node"><strong>Database on the laptop</strong><span>The extension hands its events to the agent over the laptop's own loopback address, which never leaves the machine. Raw events are deleted after 30 days</span></div>
-              <div class="al-node"><strong>Private iCloud Drive folder</strong><span>One file per day from the phone, synced to the laptop by iCloud, along with the block list and a shared pause switch</span></div>
+              <div class="al-node"><strong>Private cloud drive folder</strong><span>One file per day from the phone, synced to the laptop by the cloud drive, along with the block list and a shared pause switch</span></div>
             </section>
             <section class="al-stage" aria-label="Review">
               <h3 class="al-stage-title"><span>3</span> Review</h3>
@@ -133,7 +133,7 @@
         <ul class="al-outside" aria-label="What is never involved">
           <li>No servers</li><li>No accounts</li><li>No telemetry</li><li>No third-party analytics</li>
         </ul>
-        <figcaption id="al-flow-cap">How the data moves. The only network hop is iCloud syncing my own folder between my own phone and laptop.</figcaption>
+        <figcaption id="al-flow-cap">How the data moves. The only network hop is the cloud drive syncing my own folder between my own phone and laptop.</figcaption>
       </figure>
 
       <div class="al-parts">
@@ -156,11 +156,11 @@
           </dl>
         </article>
         <article class="al-part">
-          <h3>iPhone automations</h3>
+          <h3>Phone automations</h3>
           <dl>
             <div><dt>Reads</dt><dd>That an app opened or closed, plus Focus mode, charger and step-count signals</dd></div>
             <div><dt>Never reads</dt><dd>Anything inside an app. Apple gives no other app this data, which is why it runs through Shortcuts</dd></div>
-            <div><dt>Writes to</dt><dd>One file per day in my own iCloud Drive, with a local fallback on the phone if iCloud is briefly unavailable</dd></div>
+            <div><dt>Writes to</dt><dd>One file per day in my own cloud drive, with a local fallback on the phone if the cloud drive is briefly unavailable</dd></div>
             <div><dt>Pause</dt><dd>A Home Screen, Control Center or Action Button shortcut</dd></div>
           </dl>
         </article>
@@ -186,7 +186,7 @@
             <tbody>
               <tr><td>Database on my laptop</td><td>Laptop and browser events</td><td>30 days</td><td>Me, on my Windows account</td></tr>
               <tr><td>The browser's own storage</td><td>A queue for the agent, and its own copy</td><td>7 days</td><td>Me, in that browser profile</td></tr>
-              <tr><td>My iCloud Drive folder</td><td>The phone's day files, the block list, the pause switch</td><td>Until I delete them</td><td>Me, on my Apple account</td></tr>
+              <tr><td>My cloud drive folder</td><td>The phone's day files, the block list, the pause switch</td><td>Until I delete them</td><td>Me, on my Apple account</td></tr>
               <tr><td>A logs folder on my laptop</td><td>Day files, reports, the time and interruption spreadsheets, my projects and categories</td><td>Until I delete them</td><td>Me. Ignored by git, so never committed</td></tr>
             </tbody>
           </table>
@@ -308,7 +308,7 @@
             <div class="al-seg" role="radiogroup" aria-label="Which collector">
               <label><input type="radio" name="al-src" value="laptop" checked> Laptop app</label>
               <label><input type="radio" name="al-src" value="browser"> Browser tab</label>
-              <label><input type="radio" name="al-src" value="phone"> iPhone app</label>
+              <label><input type="radio" name="al-src" value="phone"> Phone app</label>
             </div>
             <div class="al-field" data-for="laptop">
               <label for="al-f-app">App</label>
@@ -370,7 +370,7 @@
             </div>
             <div class="al-seg" role="radiogroup" aria-label="On which device">
               <label><input type="radio" name="al-r-dev" value="laptop" checked> On the laptop</label>
-              <label><input type="radio" name="al-r-dev" value="phone"> On the iPhone</label>
+              <label><input type="radio" name="al-r-dev" value="phone"> On the phone</label>
             </div>
             <div class="al-field">
               <label for="al-r-secs">For <output id="al-r-secs-out" for="al-r-secs">45 seconds</output></label>
@@ -414,14 +414,14 @@
         <header class="al-demo-head">
           <p class="al-demo-num">07</p>
           <h3 id="pause-title" class="al-demo-title">Pause one, or all of them</h3>
-          <p class="al-demo-lede">A pause can start on any device. A pause for all devices travels through a small switch file in my own iCloud Drive folder, so no server is ever involved.</p>
+          <p class="al-demo-lede">A pause can start on any device. A pause for all devices travels through a small switch file in my own cloud drive folder, so no server is ever involved.</p>
         </header>
         <div class="al-play al-play-wide" id="al-pause">
           <div class="al-play-in al-pause-in">
             <div class="al-field">
               <label for="al-p-from">Start it from</label>
               <select id="al-p-from">
-                <option value="phone">iPhone: Toggle Tracking shortcut</option>
+                <option value="phone">Phone: Toggle Tracking shortcut</option>
                 <option value="laptop">Laptop: tray menu or Ctrl+Alt+P</option>
                 <option value="browser">Browser: toolbar popup</option>
               </select>
@@ -441,8 +441,8 @@
             <div class="al-devices" id="al-p-devices">
               <div class="al-dev" data-dev="laptop"><strong>Laptop agent</strong><span class="al-dev-state">Tracking</span></div>
               <div class="al-dev" data-dev="browser"><strong>Browsers</strong><span class="al-dev-state">Tracking</span></div>
-              <div class="al-dev al-dev-cloud" data-dev="cloud"><strong>iCloud Drive folder</strong><span class="al-dev-state">Switch: off</span></div>
-              <div class="al-dev" data-dev="phone"><strong>iPhone</strong><span class="al-dev-state">Tracking</span></div>
+              <div class="al-dev al-dev-cloud" data-dev="cloud"><strong>Cloud drive folder</strong><span class="al-dev-state">Switch: off</span></div>
+              <div class="al-dev" data-dev="phone"><strong>Phone</strong><span class="al-dev-state">Tracking</span></div>
             </div>
             <ol class="al-steps al-p-steps" id="al-p-steps" aria-live="polite"></ol>
           </div>
@@ -461,21 +461,21 @@
           </div>
         </li>
         <li>
-          <p class="when">iPhone</p>
+          <p class="when">Phone</p>
           <div>
             <h3>iOS won't share app usage</h3>
             <p>Screen Time data can only be shown inside Apple's own sandboxed view and can't be exported. Personal Shortcuts automations ("when Instagram opens, run this") are the one route into a file I own, so two automations, one for any app opening and one for any app closing, hand the app's name to a small Scriptable script.</p>
           </div>
         </li>
         <li>
-          <p class="when">iPhone</p>
+          <p class="when">Phone</p>
           <div>
             <h3>There is no "phone locked" signal</h3>
             <p>An app that never logs a close ends at the first of: the next app, activity on the laptop, a Sleep Focus or charger change, or a cap of 45 minutes for video, calls and maps and 20 for everything else.</p>
           </div>
         </li>
         <li>
-          <p class="when">iPhone</p>
+          <p class="when">Phone</p>
           <div>
             <h3>Keeping up with iOS updates</h3>
             <p>After an iOS update, the Shortcuts action that runs my script started out with no input, so every phone automation failed at once. Two small check scripts now tell the causes apart: one only reports back, to show whether the script can run in the background at all, and one runs each step the logger needs and names the one that fails. The logger's own error now says how to fix the shortcut, and if the script app ever can't run in the background, a version built from Shortcuts actions alone writes to a folder the laptop also reads.</p>
@@ -492,7 +492,7 @@
           <p class="when">Everywhere</p>
           <div>
             <h3>A pause has to reach every device, without a server</h3>
-            <p>The shared iCloud folder doubles as the switch. The laptop checks it every few seconds, and the phone checks it each time an automation runs, so a pause started anywhere is honoured everywhere, usually within a minute.</p>
+            <p>The shared cloud drive folder doubles as the switch. The laptop checks it every few seconds, and the phone checks it each time an automation runs, so a pause started anywhere is honoured everywhere, usually within a minute.</p>
           </div>
         </li>
         <li>
